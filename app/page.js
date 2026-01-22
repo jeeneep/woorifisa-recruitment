@@ -1,65 +1,63 @@
-import Image from "next/image";
+import Filter from '@/components/Filter';
+import { JOBS } from '@/lib/data';
 
-export default function Home() {
+export default async function JobsPage({ searchParams }) {
+  const params = await searchParams;
+  const careerFilter = params.career;
+  const locationFilter = params.location;
+
+  // 필터링 로직 (서버 사이드 처리)
+  let filteredJobs = JOBS;
+  
+  if (careerFilter) {
+    filteredJobs = filteredJobs.filter(job => job.career === careerFilter);
+  }
+  if (locationFilter) {
+    filteredJobs = filteredJobs.filter(job => job.location === locationFilter);
+  }
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="max-w-5xl mx-auto p-10">
+      <header className="mb-8">
+        <h1 className="text-3xl font-extrabold text-blue-900">우리FIS 인재채용</h1>
+      </header>
+      
+      <Filter />
+
+      <div className="bg-white rounded-xl shadow-sm border">
+        <div className="p-4 border-b bg-gray-50 flex justify-between items-center">
+          <span className="text-sm font-medium">진행중 공고 <b className="text-blue-600">{filteredJobs.length}</b>개</span>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        
+        <table className="w-full text-left">
+          <thead className="text-xs text-gray-400 uppercase border-b">
+            <tr>
+              <th className="p-4">채용공고명</th>
+              <th className="p-4">구분</th>
+              <th className="p-4">경력</th>
+              <th className="p-4">근무지</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y">
+            {filteredJobs.map((job) => (
+              <tr key={job.id} className="hover:bg-blue-50 transition-colors cursor-pointer">
+                <td className="p-4 font-semibold text-gray-800">{job.title}</td>
+                <td className="p-4 text-gray-600">{job.category}</td>
+                <td className="p-4 text-gray-600">
+                  <span className={`px-2 py-1 rounded-md text-xs ${job.career === '신입' ? 'bg-green-100 text-green-700' : 'bg-orange-100 text-orange-700'}`}>
+                    {job.career}
+                  </span>
+                </td>
+                <td className="p-4 text-gray-600">{job.location}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        
+        {filteredJobs.length === 0 && (
+          <div className="text-center py-20 text-gray-400">검색 결과가 없습니다.</div>
+        )}
+      </div>
+    </main>
   );
 }
