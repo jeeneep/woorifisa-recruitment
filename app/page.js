@@ -11,47 +11,55 @@ export default async function JobsPage({ searchParams }) {
   const filteredJobs = await getFilteredJobs(career, location);
 
   return (
-    <main className="max-w-5xl mx-auto p-10">
-      <header className="mb-8">
+    <main className="w-full py-12 px-6 lg:px-20">
+      <header className="mb-10 flex justify-between items-center border-b pb-4">
         <h1 className="text-3xl font-extrabold text-blue-900">우리FIS 인재채용</h1>
-        <p className="text-sm text-gray-500 mt-2 italic">Next.js Server-side Caching & SSR Demo</p>
       </header>
-      
-      <Filter />
 
-      <div className="bg-white rounded-xl shadow-sm border overflow-hidden">
-        <div className="p-4 border-b bg-gray-50 flex justify-between items-center">
-          <span className="text-sm font-medium">진행중 공고 <b className="text-blue-600">{filteredJobs.length}</b>개</span>
-        </div>
+      <div className="flex flex-col md:flex-row gap-12">
+        {/* 왼쪽 사이드바: 필터 컴포넌트 위치 */}
+        <aside className="w-full md:w-64 shrink-0">
+           <Filter />
+        </aside>
+
+        {/* 오른쪽 컨텐츠: 결과 리스트 */}
+        <section className="flex-1">
+
+          <div className="flex justify-between items-center mb-6">
+            <h2 className="text-sm text-gray-500">
+              총 <b className="text-black">{filteredJobs.length}</b>건의 공고가 있습니다.
+            </h2>
+          </div>
         
-        <table className="w-full text-left">
-          <thead className="text-xs text-gray-400 uppercase border-b bg-gray-50">
-            <tr>
-              <th className="p-4 font-semibold">채용공고명</th>
-              <th className="p-4 font-semibold">구분</th>
-              <th className="p-4 font-semibold">경력</th>
-              <th className="p-4 font-semibold">근무지</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y">
+          {/* 리스트 영역 (Table -> Div Card 변환) */}
+          <div className="divide-y border-t border-b border-gray-100">
             {filteredJobs.map((job) => (
-              <tr key={job.id} className="hover:bg-blue-50 transition-colors cursor-pointer group">
-                <td className="p-4 font-semibold text-gray-800 group-hover:text-blue-700">{job.title}</td>
-                <td className="p-4 text-gray-600 text-sm">{job.category}</td>
-                <td className="p-4 text-gray-600">
-                  <span className={`px-2 py-1 rounded-md text-xs font-bold ${job.career === '신입' ? 'bg-green-100 text-green-700' : 'bg-orange-100 text-orange-700'}`}>
-                    {job.career}
-                  </span>
-                </td>
-                <td className="p-4 text-gray-600 text-sm">{job.location}</td>
-              </tr>
+              <div key={job.id} className="py-6 hover:bg-gray-50 transition-colors group cursor-pointer">
+                <div className="flex justify-between items-start">
+                  <div>
+                    <h3 className="text-xl font-bold text-gray-800 mb-2 group-hover:text-blue-600 transition-colors">
+                      {job.title}
+                    </h3>
+                    <div className="flex items-center gap-2 text-sm text-gray-500">
+                      <span className={job.career === '신입' ? "text-green-600 font-medium" : "text-orange-600 font-medium"}>
+                        {job.career}
+                      </span>
+                      <span className="w-[1px] h-3 bg-gray-300"></span>
+                      <span>{job.category}</span>
+                      <span className="w-[1px] h-3 bg-gray-300"></span>
+                      <span>{job.location}</span>
+                      <span className="w-[1px] h-3 bg-gray-300"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             ))}
-          </tbody>
-        </table>
-        
-        {filteredJobs.length === 0 && (
-          <div className="text-center py-20 text-gray-400">일치하는 채용 공고가 없습니다.</div>
-        )}
+          </div>
+          
+          {filteredJobs.length === 0 && (
+            <div className="text-center py-20 text-gray-400">조건에 맞는 공고가 없습니다.</div>
+          )}
+        </section>
       </div>
     </main>
   );
