@@ -18,26 +18,33 @@ export default function Filter() {
   };
 
   return (
-    <div className="flex gap-4 p-4 bg-blue-50 rounded-lg mb-6 border border-blue-100">
-      <select 
-        onChange={(e) => updateFilter('career', e.target.value)}
-        className="p-2 border rounded bg-white text-sm"
-        defaultValue={searchParams.get('career') || ""}
-      >
-        <option value="">경력 구분 (전체)</option>
-        <option value="신입">신입</option>
-        <option value="경력">경력</option>
-      </select>
+    <div className="flex gap-4 p-4 bg-blue-50 rounded-lg mb-6 border border-blue-100 shadow-sm">
+      <div className="flex flex-col gap-1">
+        <label className="text-xs font-bold text-blue-900 ml-1">경력 구분</label>
+        <select 
+          onChange={(e) => updateFilter('career', e.target.value)}
+          className="p-2 border rounded bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-300"
+          defaultValue={searchParams.get('career') || ""}
+        >
+          <option value="">전체</option>
+          <option value="신입">신입</option>
+          <option value="경력">경력</option>
+        </select>
+      </div>
       
-      <select 
-        onChange={(e) => updateFilter('location', e.target.value)}
-        className="p-2 border rounded bg-white text-sm"
-        defaultValue={searchParams.get('location') || ""}
-      >
-        <option value="">근무지 (전체)</option>
-        <option value="서울">서울</option>
-        <option value="상암">상암</option>
-      </select>
+      <div className="flex flex-col gap-1">
+        <label className="text-xs font-bold text-blue-900 ml-1">근무지</label>
+        <select 
+          onChange={(e) => updateFilter('location', e.target.value)}
+          className="p-2 border rounded bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-300"
+          defaultValue={searchParams.get('location') || ""}
+        >
+          <option value="">전체</option>
+          <option value="서울">서울</option>
+          <option value="상암">상암</option>
+          <option value="여의도">여의도</option>
+        </select>
+      </div>
     </div>
   );
 }
