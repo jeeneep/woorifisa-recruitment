@@ -4,6 +4,14 @@
 
 <br>
 
+<img width="1507" height="811" alt="image" src="https://github.com/user-attachments/assets/c9741930-1b77-4a22-b5b2-a442f1477427" />
+
+<img width="1501" height="809" alt="image" src="https://github.com/user-attachments/assets/45d57215-8526-4906-8d3a-be8a43209971" />
+
+
+<br>
+<br>
+
 ## 🛠 Tech Stack
 
 * **Framework**: Next.js 15 (App Router)
@@ -35,7 +43,7 @@
 
 <img width="783" height="305" alt="image" src="https://github.com/user-attachments/assets/eb810f1a-28ba-47dc-ad99-8b818996d536" />
 
-
+<br>
 <br>
 
 ## Key Features & Optimization
@@ -47,8 +55,9 @@
 
 ### 2. 서버 사이드 데이터 캐싱 (`unstable_cache`)
 
-* **도입 배경**: 원격 클라우드 DB(Neon) 접속 시 발생하는 네트워크 지연(Latency)과 DB I/O 비용을 줄이기 위해 도입했습니다.
-* **구현**: 동일한 `career`, `location` 조합의 요청에 대해 1시간(3600s) 동안 서버 메모리에 결과를 보관합니다.
+* **도입 배경**: 원격 클라우드 DB(Neon) 접속 시 발생하는 네트워크 지연(Latency)과 DB I/O 비용을 줄이기 위해 도입했습니다. 클라이언트 측 메모리가 아닌 Next.js 서버에 캐시를 보관합니다. 
+* **구현**: 동일한 `career`, `location` 조합의 요청에 대해 유효시간 동안 서버 메모리에 결과를 보관합니다.
+* **전역 데이터 공유**: 사용자 A가 특정 필터(예: '상암+경력')로 조회하여 생성된 캐시를 사용자 B가 접속했을 때 DB 쿼리 없이 즉시 공유받을 수 있는 전역적 성능 최적화를 구현했습니다.
 
 ### 3. 클라우드 DB 연동 (Vercel Postgres)
 
