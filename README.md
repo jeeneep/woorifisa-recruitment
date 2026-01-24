@@ -1,6 +1,6 @@
 # 우리FIS 인재채용 페이지 역공학 및 성능 최적화 프로젝트
 
-기존 채용 사이트의 CSR 기반 필터링 방식을 역공학하여, <br> **Next.js의 SSR(Server Side Rendering)과 서버 사이드 캐싱**을 결합한 필터링 시스템을 구축했습니다.
+기존 우리FIS 채용 사이트(https://woorifis.careerlink.kr/jobs) 의 필터링 방식을 역공학하여, <br> **Next.js의 SSR(Server Side Rendering)과 서버 사이드 캐싱**을 결합한 필터링 시스템을 구축했습니다. <br>
 
 <br>
 
